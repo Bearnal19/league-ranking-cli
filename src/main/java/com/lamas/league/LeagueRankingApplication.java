@@ -1,17 +1,44 @@
 package com.lamas.league;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class LeagueRankingApplication {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import com.lamas.league.domain.MatchResult;
+import com.lamas.league.domain.TeamStanding;
+import com.lamas.league.parser.MatchResultParser;
+import com.lamas.league.service.LeagueRankingService;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
+
+public class LeagueRankingApplication {
+
+    public static void main(String[] args) throws Exception {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+
+        MatchResultParser parser = new MatchResultParser();
+        LeagueRankingService service = new LeagueRankingService();
+
+        List<MatchResult> matches = new ArrayList<>();
+
+        String line;
+        while ((line = reader.readLine()) != null && !line.isBlank()) {
+            matches.add(parser.parse(line));
+        }
+
+        List<TeamStanding> standings = service.calculateStandings(matches);
+
+        printStandings(standings);
+    }
+
+    private static void printStandings(List<TeamStanding> standings) {
+        for (TeamStanding s : standings) {
+            String ptsLabel = s.getPoints() == 1 ? "pt" : "pts";
+
+            System.out.println(
+                    s.getRank() + ". " +
+                            s.getTeamName() + ", " +
+                            s.getPoints() + " " + ptsLabel
+            );
         }
     }
 }

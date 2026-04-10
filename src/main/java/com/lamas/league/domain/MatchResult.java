@@ -1,7 +1,5 @@
 package com.lamas.league.domain;
 
-//package com.lamas.league.domain; why not in model? Difference with domain
-
 public class MatchResult {
     private final Team homeTeam;
     private final int homeScore;
