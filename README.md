@@ -13,7 +13,7 @@ mvn clean install
 
 ### 2. Run with input
 ```
-java -cp target/league-ranking-cli-1.0-SNAPSHOT.jar com.lamas.league.cli.LeagueRankingApplication < input.txt
+java -cp target/league-ranking-cli-1.0-SNAPSHOT.jar com.lamas.league.LeagueRankingApplication < sample.txt
 ```
 ---
 

@@ -1,0 +1,8 @@
+Corgis 2, Pitbulls 2
+Huskies 3, Beagles 1
+Golden Retrievers 1, Corgis 1
+Pitbulls 0, Huskies 2
+Beagles 2, Golden Retrievers 2
+Corgis 3, Dachshunds 0
+Shiba Inu 1, Pitbulls 1
+Huskies 2, Shiba Inu 0
