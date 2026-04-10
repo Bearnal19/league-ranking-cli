@@ -52,7 +52,7 @@ public class LeagueRankingService {
 
         for (Map.Entry<Team, Integer> entry : table.entrySet()) {
             standings.add(new TeamStanding(
-                    entry.getKey().getName(),
+                    entry.getKey().name(),
                     entry.getValue()
             ));
         }
