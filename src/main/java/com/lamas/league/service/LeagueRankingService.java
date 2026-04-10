@@ -25,11 +25,11 @@ public class LeagueRankingService {
     }
 
     private void updatePoints(Map<Team, Integer> table, MatchResult match) {
-        Team home = match.getHomeTeam();
-        Team away = match.getAwayTeam();
+        Team home = match.homeTeam();
+        Team away = match.awayTeam();
 
-        int homeScore = match.getHomeScore();
-        int awayScore = match.getAwayScore();
+        int homeScore = match.homeScore();
+        int awayScore = match.awayScore();
 
         if (homeScore > awayScore) {
             addPoints(table, home, 3);
