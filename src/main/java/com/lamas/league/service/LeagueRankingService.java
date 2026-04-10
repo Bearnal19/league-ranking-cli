@@ -69,6 +69,11 @@ public class LeagueRankingService {
         standings.sort(comparator);
     }
 
+    /**
+     * Assigns ranks to teams based on points.
+     * Teams with equal points share the same rank.
+     * Subsequent ranks are skipped accordingly.
+     */
     private void assignRanks(List<TeamStanding> standings) {
         int currentRank = 1;
 
