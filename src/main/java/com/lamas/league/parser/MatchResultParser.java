@@ -8,26 +8,35 @@ public class MatchResultParser {
     public MatchResult parse(String line) {
         String[] parts = line.split(",");
 
-        String homePart = parts[0].trim();
-        String awayPart = parts[1].trim();
-
-        String[] homeTokens = homePart.split(" ");
-        int homeScore = Integer.parseInt(homeTokens[homeTokens.length - 1]);
-
-        String homeName = String.join(" ",
-                java.util.Arrays.copyOf(homeTokens, homeTokens.length - 1));
-
-        String[] awayTokens = awayPart.split(" ");
-        int awayScore = Integer.parseInt(awayTokens[awayTokens.length - 1]);
-
-        String awayName = String.join(" ",
-                java.util.Arrays.copyOf(awayTokens, awayTokens.length - 1));
+        TeamScore home = parsePart(parts[0]);
+        TeamScore away = parsePart(parts[1]);
 
         return new MatchResult(
-                new Team(homeName),
-                homeScore,
-                new Team(awayName),
-                awayScore
+                new Team(home.name),
+                home.score,
+                new Team(away.name),
+                away.score
         );
+    }
+
+    private TeamScore parsePart(String part) {
+        String[] tokens = part.trim().split(" ");
+
+        int score = Integer.parseInt(tokens[tokens.length - 1]);
+
+        String name = String.join(" ",
+                java.util.Arrays.copyOf(tokens, tokens.length - 1));
+
+        return new TeamScore(name, score);
+    }
+
+    private static class TeamScore {
+        String name;
+        int score;
+
+        TeamScore(String name, int score) {
+            this.name = name;
+            this.score = score;
+        }
     }
 }
